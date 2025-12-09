@@ -23,4 +23,19 @@ npm install -D @types/dotenv
 
 npm install @prisma/adapter-mssql mssql
 npm i --save-dev @types/mssql
+
+npm install bcryptjs
+npm i --save-dev @types/bcryptjs
+
+npm install zxcvbn
+npm i --save-dev @types/zxcvbn
+
+npm install jsonwebtoken
+npm i --save-dev @types/jsonwebtoken
+
+npm install @types/node
+npm i --save-dev @types/node
+
+npm install @types/express-session
+npm i --save-dev @types/express-session
 ```

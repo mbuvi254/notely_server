@@ -3,6 +3,8 @@ import cors from "cors";
 import express, { type Express, type Request, type Response } from "express";
 
 import noteRouter from "./routes/notesRoutes.js";
+import userRouter from "./routes/usersRoutes.js";
+import authRouter from "./routes/authRoutes.js";
 import cookieParser from "cookie-parser";
 
 
@@ -22,6 +24,8 @@ app.use(
   }),
 );
 
+app.use("/users", userRouter);
+app.use("/auth", authRouter);
 app.use("/notes", noteRouter);
 
 const PORT: number = Number(process.env.PORT) || 5000;

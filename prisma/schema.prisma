@@ -16,10 +16,30 @@ datasource db {
 
 model Note {
   id String @id @default(uuid())
+  userId String
   title String
   synopsis String
   content String
   dateCreated DateTime @default(now())
   lastUpdated DateTime @updatedAt
   isDeleted Boolean @default(false)
+  user User @relation(fields: [userId],references: [id])
+
+  @@map("notes")
+}
+
+model User {
+  id        String @id @default(uuid())
+  firstName String @map("firstName")
+  lastName  String @map("lastName")
+  emailAddress   String @unique @map("emailAddress")
+  username  String @unique @map("username")
+  password  String @map("password")
+  isDeleted Boolean   @default(false)
+  dateJoined DateTime @default(now()) @map("createdAt")
+  lastUpdated DateTime @updatedAt @map("updatedAt")
+  
+
+  notes   Note[]
+  @@map("users")
 }

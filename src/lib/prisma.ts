@@ -42,10 +42,10 @@ if (process.env.NODE_ENV !== 'production') {
 // Test connection on startup
 prisma.$connect()
   .then(() => {
-    console.log('✅ Successfully connected to SQL Server database');
+    console.log('Successfully connected to SQL Server database');
   })
   .catch((error) => {
-    console.error('❌ Failed to connect to database:', error.message);
+    console.error('Failed to connect to database:', error.message);
     console.log('\nTroubleshooting tips:');
     console.log('1. Make sure SQL Server is running on localhost:1433');
     console.log('2. Check if SQL Server Browser service is running');

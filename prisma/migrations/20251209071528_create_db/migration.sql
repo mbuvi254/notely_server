@@ -1,0 +1,29 @@
+BEGIN TRY
+
+BEGIN TRAN;
+
+-- CreateTable
+CREATE TABLE [dbo].[Note] (
+    [id] NVARCHAR(1000) NOT NULL,
+    [userId] NVARCHAR(1000) NOT NULL,
+    [title] NVARCHAR(1000) NOT NULL,
+    [synopsis] NVARCHAR(1000) NOT NULL,
+    [content] NVARCHAR(1000) NOT NULL,
+    [dateCreated] DATETIME2 NOT NULL CONSTRAINT [Note_dateCreated_df] DEFAULT CURRENT_TIMESTAMP,
+    [lastUpdated] DATETIME2 NOT NULL,
+    [isDeleted] BIT NOT NULL CONSTRAINT [Note_isDeleted_df] DEFAULT 0,
+    CONSTRAINT [Note_pkey] PRIMARY KEY CLUSTERED ([id])
+);
+
+COMMIT TRAN;
+
+END TRY
+BEGIN CATCH
+
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+
+END CATCH
